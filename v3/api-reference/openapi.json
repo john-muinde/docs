@@ -12323,7 +12323,7 @@
           },
           "country": {
             "type": "string",
-            "description": "The country where the wallet will be used (accepts both ISO-2 and ISO-3 codes)",
+            "description": "The country this wallet pays out in, as an ISO-2 or ISO-3 code. Required for every currency except USD, and the country must use the wallet currency (KE for a KES wallet). Leave it out for a USD wallet if it is not tied to one country.",
             "example": "GH or GHA for Ghana"
           }
         },
@@ -17701,7 +17701,7 @@
           },
           "country": {
             "type": "string",
-            "description": "The country where the wallet will be used (accepts both ISO-2 and ISO-3 codes)",
+            "description": "The country this wallet pays out in, as an ISO-2 or ISO-3 code. For every currency except USD the wallet must keep a country, and the new country must use the wallet currency.",
             "example": "GH or GHA for Ghana"
           },
           "locked": {

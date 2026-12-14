@@ -4,3 +4,14 @@ openapi: "POST /api/v3/wallet/fiat"
 ---
 
 Create a new fiat wallet for a specific currency. Each integrator can have multiple fiat wallets for different currencies.
+
+## Country
+
+Send `country` for every currency except USD. The country must use the wallet currency: `KE` for a KES wallet, `GH` for a GHS wallet. A USD wallet can be created with or without a country.
+
+If `country` is missing, or the country does not use the currency, the request fails with `400`:
+
+| Case | Message |
+|---|---|
+| No country on a non-USD wallet | `country is required for a KES wallet. Send the ISO code of the country this wallet pays out in, e.g. KE for a KES wallet.` |
+| Country does not use the currency | `Ghana does not use KES. Choose the country where this wallet's KES is paid out.` |
